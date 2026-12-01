@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Ink-saving Black & White A4 Landscape 1-Page Auto-Fit Print Mode */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 6mm;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-a4-single-page {
+    zoom: var(--print-fit-scale, 1);
+    width: 100% !important;
+    max-height: 196mm !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-demand-page-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  .print-demand-page-break:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .print-bw {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border-color: #334155 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-bw .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  .print-bw * {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #475569 !important;
+  }
+
+  .print-bw th {
+    background-color: #f1f5f9 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  .print-bw table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 8.5pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .print-bw th,
+  .print-bw td {
+    padding: 3px 5px !important;
+  }
+
+  .print-bw input[type='number'] {
+    padding: 2px 4px !important;
+    font-size: 8.5pt !important;
+    appearance: textfield !important;
+    -moz-appearance: textfield !important;
+  }
+
+  .print-bw input[type='number']::-webkit-outer-spin-button,
+  .print-bw input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
